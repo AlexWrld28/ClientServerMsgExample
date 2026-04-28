@@ -36,7 +36,8 @@ public class MainController implements Initializable {
                 "71",     // finger
                 "80",     // http
                 "119",     // nntp (news)
-                "161"      // snmp);
+                "161",      // snmp);
+                "7001"      //Active Localhost
         );
     }
 
@@ -92,6 +93,16 @@ public class MainController implements Initializable {
         resultArea.setText("");
         urlName.setText("");
 
+    }
+
+    @FXML
+    void openChatClient(ActionEvent event) {
+        openWindow("client-view.fxml", "User 1");
+    }
+
+    @FXML
+    void openChatServer(ActionEvent event) {
+        openWindow("server-view.fxml", "User 2");
     }
 
 
@@ -228,6 +239,19 @@ public class MainController implements Initializable {
     private void updateTextClient(String message) {
         // Run on the UI thread
         javafx.application.Platform.runLater(() -> lb122.setText(message + "\n"));
+    }
+
+    private void openWindow(String resourceName, String title) {
+        try {
+            FXMLLoader loader = new FXMLLoader(NetworkApplication.class.getResource(resourceName));
+            Parent root = loader.load();
+            Stage stage = new Stage();
+            stage.setTitle(title);
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            resultArea.appendText("Unable to open " + title + ": " + e.getMessage() + "\n");
+        }
     }
 
 }
